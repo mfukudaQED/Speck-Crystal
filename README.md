@@ -2,7 +2,7 @@
 
 **Interactive crystal and molecular visualization with analytic impostors and progressive ambient occlusion.**
 
-[Launch Speck Crystal](https://mfukudaqed.github.io/Speck-Crystal/) (planned P1 Pages URL)
+[Launch Speck Crystal](https://mfukudaqed.github.io/Speck-Crystal/) (P1 preview)
 
 Speck Crystal extends [Speck](https://github.com/wwwtyro/speck) by Rye Terrell for interactive structural visualization, including non-orthogonal crystal cells and direct structure transfer from PQViewer 3DXR.
 
@@ -19,7 +19,7 @@ Speck Crystal extends [Speck](https://github.com/wwwtyro/speck) by Rye Terrell f
 
 ## Quick start
 
-Open the Pages viewer when deployed. Choose **Structure** to load an XYZ file or a sample, and **Render** to adjust styles, the crystal view, AO, and background. Use **Share** to save a PNG. The share URL contains structure data: share it only intentionally.
+Open the Pages viewer. Choose **Structure** to load an XYZ file or a sample, and **Render** to adjust styles, the crystal view, AO, and background. Use **Share** to save a PNG. The share URL contains structure data: share it only intentionally.
 
 For a local build:
 
@@ -37,7 +37,7 @@ Use the existing **Send to speck** button in the standalone 3D Viewer. Both Page
 
 ## Status
 
-P1 preview: basic operation verified with Chromium/SwiftShader; physical-device touch and final image-quality evaluation remain pending. Cube and FieldCube are deliberately excluded until user review of P1.
+P1 beta.2 restores the original Speck FXAA alpha filtering and outline shader. Basic operation and the silhouette/outline correction were checked with Chromium/SwiftShader; physical-device touch and final image-quality evaluation remain pending. The PQViewer sender must be a compatible version; its release is managed separately. Cube and FieldCube are deliberately excluded until user review of P1.
 
 ## License
 

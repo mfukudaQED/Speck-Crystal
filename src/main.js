@@ -96,7 +96,10 @@ window.onload = function() {
 
     var imposterCanvas = document.getElementById("renderer-canvas");
 
-    renderer = new Renderer(imposterCanvas, view.resolution, view.aoRes);
+    renderer = new Renderer(imposterCanvas, view.resolution, view.aoRes, {
+        outlineMode: 'original',
+        fxaaMode: 'original'
+    });
 
     var selector = document.getElementById("controls-sample");
     for (var i = 0; i < samples.length; i++) {
@@ -158,6 +161,7 @@ window.onload = function() {
                 "Free rotation (previous crystallographic preset no longer exact).";
         }
         needReset = true;
+
     });
 
     renderContainer.addEventListener("wheel", function(e) {
@@ -318,6 +322,7 @@ window.onload = function() {
         if (nativeCaptureURL) {
             URL.revokeObjectURL(nativeCaptureURL);
             nativeCaptureURL = null;
+
             downloadNative.removeAttribute("href");
             downloadNative.style.display = "none";
             nativeStatus.textContent = "Background changed; prepare a new PNG.";
@@ -477,6 +482,7 @@ window.onload = function() {
         View.resolve(view);
         needReset = true;
     });
+
 
     document.getElementById("atom-shade").addEventListener("input", function(e) {
         var scale = parseInt(document.getElementById("atom-shade").value);
@@ -638,6 +644,7 @@ window.onload = function() {
         }).catch(function(err) {
             nativeStatus.textContent = "Capture stopped: " + err.message;
         }).then(function() {
+
             nativeCaptureBusy = false;
             prepareNative.disabled = false;
         });

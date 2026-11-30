@@ -148,3 +148,20 @@ p {
   .control-width { width:100px; }
   #controls-menu button { margin-right:2px; }
 }
+
+/* Match added controls to the original table layout. */
+#controls-render table { max-width: 100%; }
+#controls-render .control-width { box-sizing: border-box; }
+.control-actions button { margin-bottom: 4px; }
+.control-detail { color: #555; font-size: 0.875em; overflow-wrap: anywhere; }
+#crystal-cell { resize: vertical; vertical-align: middle; }
+#structure-file { max-width: 100%; }
+#controls-render td:first-child { vertical-align: middle; }
+@media (max-width: 900px) {
+    #controls-render table { width: 100%; }
+    #controls-render .control-detail { font-size: 12px; }
+    #controls-render .control-actions button { font-size: 14px; }
+    #controls-render td:first-child { max-width: 132px; }
+    #controls-render td { padding-right: 4px; }
+    #structure-file { width: 160px; }
+}

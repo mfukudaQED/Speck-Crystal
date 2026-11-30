@@ -39,8 +39,11 @@
                 <textarea id="xyz-data" rows="4" columns="10"></textarea><br><br>
 
                 <button id="xyz-button">Load</button><br><br>
-                <label>Open structure <input type="file" id="structure-file" accept=".xyz,.json"></label>
-                <p id="structure-status" role="status">Structure-only P1 · XYZ or Speck Crystal JSON</p>
+                <table>
+                    <tr><td align="right"><label for="structure-file">Open structure</label></td>
+                        <td><input type="file" id="structure-file" accept=".xyz,.json"></td></tr>
+                    <tr><td colspan="2" class="control-detail" id="structure-status" role="status">XYZ or Speck Crystal JSON</td></tr>
+                </table>
 
             </div>
 
@@ -158,6 +161,7 @@
                     </tr>
                     <tr><td colspan="10"><hr></td></tr>
                     <tr>
+
                         <td align="right">Outline strength</td>
                         <td><input id="outline-strength" type="range" min="0" max="100" value="50" class="control-width"></td>
                         <td id="outline-strength-text"></td>
@@ -180,41 +184,70 @@
                             </select>
                         </td>
                     </tr>
+                    <tr><td colspan="10"><hr></td></tr>
+                    <tr>
+                        <td align="right"><label for="atom-style-index">Atom</label></td>
+                        <td><input id="atom-style-index" type="number" min="1" max="1" value="1" class="control-width"></td>
+                        <td colspan="2" class="control-detail" id="atom-style-id"></td>
+                    </tr>
+                    <tr>
+                        <td align="right"><label for="atom-style-color">Atom color</label></td>
+                        <td><input id="atom-style-color" type="color" value="#ffffff" class="control-width"></td>
+                    </tr>
+                    <tr>
+                        <td align="right"><label for="atom-style-radius">Base radius (Å)</label></td>
+                        <td><input id="atom-style-radius" type="number" min="0.01" max="100" step="0.01" value="1" class="control-width"></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td colspan="3" class="control-actions"><button id="atom-style-apply">Apply</button> <button id="atom-style-reset">Element defaults</button></td>
+                    </tr>
+                    <tr><td colspan="10"><hr></td></tr>
+                    <tr>
+                        <td align="right"><label for="show-cell">Show crystal cell</label></td>
+                        <td><input type="checkbox" id="show-cell"></td>
+                    </tr>
+                    <tr>
+                        <td align="right"><label for="crystal-cell">Lattice (Å)</label></td>
+                        <td><textarea id="crystal-cell" rows="3" class="control-width"
+                            placeholder="a_x a_y a_z&#10;b_x b_y b_z&#10;c_x c_y c_z"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td align="right"><label for="crystal-direction-type">Direction</label></td>
+                        <td>
+                            <select id="crystal-direction-type" class="control-width" aria-label="Crystal direction type">
+                                <option value="uvw">[uvw]</option>
+                                <option value="hkl">(hkl)</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right"><label for="crystal-indices">Indices</label></td>
+                        <td><input id="crystal-indices" type="text" value="0 0 1" class="control-width" aria-label="Crystal direction indices"></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td colspan="3" class="control-actions"><button id="apply-crystal-camera" type="button">Apply crystal view</button></td>
+                    </tr>
+                    <tr><td colspan="4" class="control-detail" id="crystal-camera-status" role="status"></td></tr>
+                    <tr><td colspan="10"><hr></td></tr>
+                    <tr>
+                        <td align="right"><label for="publication-bg-mode">Background</label></td>
+                        <td>
+                            <select id="publication-bg-mode" class="control-width">
+                                <option value="transparent">Transparent</option>
+                                <option value="solid">Solid color</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="right"><label for="publication-bg-color">Background color</label></td>
+                        <td><input type="color" id="publication-bg-color" value="#ffffff" class="control-width" aria-label="Background RGB color"></td>
+                    </tr>
+                    <tr><td colspan="4" class="control-detail" id="publication-bg-status" role="status"></td></tr>
                 </table>
 
                 <button id="center-button">Center</button>
-                <h2>Atom and cell</h2>
-                <label>Atom <input id="atom-style-index" type="number" min="1" max="1" value="1" style="width:6em"></label> <span id="atom-style-id"></span><br>
-                <label>Color <input id="atom-style-color" type="color" value="#ffffff"></label>
-                <label>Base radius (Å) <input id="atom-style-radius" type="number" min="0.01" max="100" step="0.01" value="1" style="width:6em"></label><br>
-                <button id="atom-style-apply">Apply</button><button id="atom-style-reset">Element defaults</button><br>
-                <label><input type="checkbox" id="show-cell"> Show crystal cell</label>
-
-                <h2>Publication background</h2>
-                <label for="publication-bg-mode">PNG background:</label>
-                <select id="publication-bg-mode">
-                    <option value="transparent">Transparent (default)</option>
-                    <option value="solid">Opaque RGB color</option>
-                </select>
-                <input type="color" id="publication-bg-color" value="#ffffff" aria-label="Background RGB color">
-                <p id="publication-bg-status" role="status"></p>
-
-                <h2>Crystal orientation camera</h2>
-                <p>Enter real-space lattice vectors a, b, c (one Cartesian vector per row).
-                   No crystallographic direction is assumed without a valid lattice cell.</p>
-                <label for="crystal-cell">a / b / c:</label>
-                <textarea id="crystal-cell" rows="3" cols="28"
-                    placeholder="a_x a_y a_z&#10;b_x b_y b_z&#10;c_x c_y c_z"></textarea>
-                <div>
-                    <select id="crystal-direction-type" aria-label="Crystal direction type">
-                        <option value="uvw">[uvw] real-space direction</option>
-                        <option value="hkl">(hkl) reciprocal-space normal</option>
-                    </select>
-                    <input id="crystal-indices" type="text" size="11" value="0 0 1"
-                        aria-label="Crystal direction indices">
-                    <button id="apply-crystal-camera" type="button">Apply crystal view</button>
-                </div>
-                <p id="crystal-camera-status" role="status"></p>
 
             </div>
 
@@ -225,15 +258,19 @@
 
                 <hr><br>
 
-                <div id="native-speck-publication" style="border:1px solid #666;padding:10px;margin-bottom:12px">
-                    <strong>Original Speck quality PNG (experimental)</strong>
-                    <p>Preserves the native analytic spheres, cylinders, multiview AO,
-                    FXAA and DOF. Original square resolution only; no P2/P3 processing.</p>
-                    <button id="prepare-native-speck-png" type="button">Prepare full-AO PNG</button>
-                    <a class="button" href="#" id="download-native-speck-png"
-                       style="display:none" download="speck-native-ao.png">Download prepared PNG</a>
-                    <p id="native-speck-status" role="status"></p>
-                </div>
+                <table id="native-speck-publication">
+                    <tr>
+                        <td align="right">Full-AO PNG</td>
+                        <td class="control-actions"><button id="prepare-native-speck-png" type="button">Prepare PNG</button></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td><a class="button" href="#" id="download-native-speck-png"
+                            style="display:none" download="speck-native-ao.png">Download prepared PNG</a></td>
+                    </tr>
+                    <tr><td colspan="2" class="control-detail" id="native-speck-status" role="status"></td></tr>
+                </table>
+                <hr>
 
                 <a href='#' class=button id="download-image-button" download='render.png'>Download</a>as a
                 <select id="download-image-format-selector">
@@ -256,6 +293,12 @@
                     To translate your system, use the shift key and click and drag on the rendering.
                     To rotate, click and drag. To zoom, use the scrollwheel. On touch screens, drag with one finger to rotate; use two fingers to pan and pinch to zoom.
                 </p>
+
+                <h2>Structure and rendering</h2>
+                <p>Use Atom to select an individual atom by index. Apply changes to its color and base radius in Å, or restore the element defaults.</p>
+                <p>Show crystal cell displays the cell supplied with a structure. For the crystal camera, enter real-space lattice vectors a, b, c in Å, one Cartesian vector per row. Choose [uvw] for a real-space direction or (hkl) for a reciprocal-space normal. A valid lattice is required.</p>
+                <p>Transparent background preserves the original Speck preview gradient and exports a transparent PNG. Solid color sets the preview and PNG background to the chosen RGB color.</p>
+                <p>In Share, Full-AO PNG is an experimental export that waits for native multi-view AO, preserving the analytic impostors, FXAA and DOF at the current square resolution. A nonzero AO samples/frame setting is required.</p>
 
             </div>
 
